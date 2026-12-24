@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>วารสารศรีลำดวน | Sri Lamduan Journal — โรงพยาบาลศรีสะเกษ</title>
+  <title>ส่งบทความวารสารศรีลำดวน | Sri Lamduan Journal — โรงพยาบาลศรีสะเกษ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,9 +12,8 @@
       --bg: #f4f7f5;
       --surface: #ffffff;
       --green-900: #0f3d2e;
-      --green-800: #16533f;
       --green-700: #1f6d53;
-      --gold-600: #b88a28;
+      --green-800: #16533f;
       --gold-500: #d4a63e;
       --gold-100: #fbf4e2;
       --text: #18221e;
@@ -32,7 +31,7 @@
       font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     header {
@@ -41,7 +40,7 @@
       border-bottom: 4px solid var(--gold-500);
       padding: 28px 20px;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; }
+    .wrap { max-width: 880px; margin: 0 auto; }
     .brand {
       display: flex;
       flex-wrap: wrap;
@@ -49,7 +48,7 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .brand-title h1 { margin: 0; font-size: 1.75rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand-title h1 { margin: 0; font-size: 1.75rem; font-weight: 700; }
     .brand-title p { margin: 4px 0 0; color: #e6efe9; font-size: 0.95rem; }
     .badge {
       background: var(--gold-100);
@@ -61,57 +60,42 @@
       font-weight: 600;
     }
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .tab-btn:hover { background: rgba(255, 255, 255, 0.2); }
-    .tab-btn.active {
-      background: var(--gold-500);
-      color: var(--green-900);
-      border-color: var(--gold-500);
-    }
-
     main { padding: 28px 20px 56px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 26px;
-      margin-bottom: 22px;
+      padding: 28px;
     }
     .card h2 {
       margin: 0 0 8px;
       color: var(--green-900);
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       border-left: 4px solid var(--gold-500);
       padding-left: 12px;
     }
-    .hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
+    .hint { color: var(--muted); font-size: 0.94rem; margin: 0 0 20px; }
+
+    .notice {
+      background: var(--gold-100);
+      border: 1px solid var(--gold-500);
+      color: var(--green-900);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
     }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     label { font-weight: 600; font-size: 0.92rem; color: var(--green-900); }
-    input, select, textarea {
+    .field-note { font-size: 0.82rem; color: var(--muted); }
+    input, select {
       width: 100%;
       padding: 11px 13px;
       border: 1px solid var(--border);
@@ -121,18 +105,18 @@
       background: #fff;
       color: var(--text);
     }
-    input:focus, select:focus, textarea:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--green-700);
       box-shadow: 0 0 0 3px rgba(31, 109, 83, 0.14);
     }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
     button.primary {
       background: var(--green-800);
       color: #fff;
       border: none;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.98rem;
@@ -144,10 +128,10 @@
       background: var(--gold-100);
       color: var(--green-900);
       border: 1px solid var(--gold-500);
-      padding: 10px 16px;
+      padding: 12px 18px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -156,38 +140,14 @@
     .alert {
       padding: 14px 16px;
       border-radius: 10px;
-      margin-top: 16px;
-      font-size: 0.94rem;
+      margin-top: 18px;
+      font-size: 0.95rem;
       display: none;
       white-space: pre-line;
     }
     .alert.show { display: block; }
     .alert.ok { background: #ecfdf3; color: var(--ok); border: 1px solid #abefc6; }
     .alert.err { background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    th { background: #eef4f0; color: var(--green-900); font-weight: 700; white-space: nowrap; }
-    .pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--gold-100);
-      color: var(--green-900);
-      border: 1px solid var(--gold-500);
-    }
-    a { color: var(--green-800); font-weight: 600; }
 
     footer {
       text-align: center;
@@ -203,166 +163,96 @@
       <div class="brand">
         <div class="brand-title">
           <h1>วารสารศรีลำดวน (Sri Lamduan Journal)</h1>
-          <p>ระบบส่งบทความและติดตามสถานะต้นฉบับ • โรงพยาบาลศรีสะเกษ</p>
+          <p>ระบบรับส่งบทความวิชาการ • โรงพยาบาลศรีสะเกษ</p>
         </div>
         <div class="badge">เปิดรับบทความ: ปีที่ 1 ฉบับที่ 1 (ม.ค.–เม.ย. 2570)</div>
       </div>
-      <nav>
-        <button class="tab-btn active" data-tab="submit">ส่งบทความใหม่</button>
-        <button class="tab-btn" data-tab="track">ติดตามสถานะ / รายการ</button>
-        <button class="tab-btn" data-tab="editor">กองบรรณาธิการ</button>
-      </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- แท็บ 1: ส่งบทความ -->
-    <section id="panel-submit" class="panel active">
-      <div class="card">
-        <h2>แบบฟอร์มส่งบทความวิชาการ</h2>
-        <p class="hint">กำหนดเผยแพร่ปีละ 3 ฉบับ กรอกข้อมูลให้ครบถ้วนและแนบไฟล์ต้นฉบับ (แนะนำไฟล์ PDF หรือ Word ขนาดรวมไม่เกิน ~15 MB ต่อครั้ง)</p>
+    <section class="card">
+      <h2>แบบฟอร์มส่งบทความวิชาการ</h2>
+      <p class="hint">กรอกข้อมูลผู้นิพนธ์และแนบไฟล์ต้นฉบับให้ครบถ้วน ระบบจะบันทึกข้อมูลเข้าสู่ระบบของกองบรรณาธิการทันที</p>
 
-        <form id="submitForm">
-          <div class="grid">
-            <div class="field">
-              <label for="article_type">ประเภทบทความ *</label>
-              <select id="article_type" name="article_type" required>
-                <option value="">-- เลือกประเภท --</option>
-                <option value="นิพนธ์ต้นฉบับ (Original Article)">นิพนธ์ต้นฉบับ (Original Article)</option>
-                <option value="รายงานผู้ป่วย (Case Report)">รายงานผู้ป่วย (Case Report)</option>
-                <option value="บทความฟื้นฟูวิชาการ (Review Article)">บทความฟื้นฟูวิชาการ (Review Article)</option>
-                <option value="นวัตกรรม / พัฒนาคุณภาพ (CQI / Innovation)">นวัตกรรม / พัฒนาคุณภาพ (CQI / Innovation)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="issue_target">ฉบับที่ส่ง</label>
-              <input id="issue_target" name="issue_target" value="ปีที่ 1 ฉบับที่ 1 (ม.ค.–เม.ย. 2570)" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="title_th">ชื่อเรื่อง (ภาษาไทย) *</label>
-            <input id="title_th" name="title_th" required placeholder="ระบุชื่อเรื่องภาษาไทย" />
-          </div>
-
-          <div class="field">
-            <label for="title_en">ชื่อเรื่อง (ภาษาอังกฤษ)</label>
-            <input id="title_en" name="title_en" placeholder="ระบุชื่อเรื่องภาษาอังกฤษ (ถ้ามี)" />
-          </div>
-
-          <div class="grid">
-            <div class="field">
-              <label for="corresponding_author">ผู้นิพนธ์ประสานงาน *</label>
-              <input id="corresponding_author" name="corresponding_author" required placeholder="ชื่อ-นามสกุล พร้อมคำนำหน้า" />
-            </div>
-            <div class="field">
-              <label for="email">อีเมลติดต่อ *</label>
-              <input id="email" name="email" type="email" required placeholder="name@example.com" />
-            </div>
-            <div class="field">
-              <label for="phone">เบอร์โทรศัพท์ *</label>
-              <input id="phone" name="phone" required placeholder="08x-xxx-xxxx" />
-            </div>
-          </div>
-
-          <div class="grid">
-            <div class="field">
-              <label for="affiliation">หน่วยงาน / สังกัด *</label>
-              <input id="affiliation" name="affiliation" required placeholder="เช่น กลุ่มงานพัฒนาทรัพยากรบุคคล โรงพยาบาลศรีสะเกษ" />
-            </div>
-            <div class="field">
-              <label for="ethics_ref">เลขที่รับรองจริยธรรมการวิจัย (COA / EC)</label>
-              <input id="ethics_ref" name="ethics_ref" placeholder="ระบุเลขที่ หรือ ยกเว้น / อยู่ระหว่างขอ" />
-            </div>
-          </div>
-
-          <div class="grid">
-            <div class="field">
-              <label for="manuscript_file">ไฟล์ต้นฉบับ (Manuscript) *</label>
-              <input id="manuscript_file" type="file" required accept=".pdf,.doc,.docx" />
-            </div>
-            <div class="field">
-              <label for="cover_file">หนังสือรับรอง / เอกสารแนบเพิ่มเติม</label>
-              <input id="cover_file" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
-            </div>
-          </div>
-
-          <div class="actions">
-            <button type="submit" class="primary" id="submitBtn">ส่งบทความ</button>
-            <button type="reset" class="secondary">ล้างข้อมูล</button>
-          </div>
-          <div id="submitAlert" class="alert"></div>
-        </form>
+      <div class="notice">
+        <strong>การแจ้งผล:</strong> ระบบนี้รับส่งผลงานอย่างเดียว ไม่มีหน้าติดตามสถานะออนไลน์ กองบรรณาธิการจะติดต่อกลับและแจ้งผลการพิจารณาทาง<strong>อีเมล</strong> และใช้<strong>เบอร์โทรศัพท์</strong>ติดต่อกรณีเร่งด่วน
       </div>
-    </section>
 
-    <!-- แท็บ 2: ติดตามสถานะ -->
-    <section id="panel-track" class="panel">
-      <div class="card">
-        <h2>รายการบทความและสถานะการพิจารณา</h2>
-        <p class="hint">ค้นหาด้วยรหัสการส่ง (เช่น SLD-2570-xxxx) ชื่อเรื่อง หรือชื่อผู้นิพนธ์</p>
-        <div class="grid" style="margin-bottom: 14px;">
-          <div class="field" style="margin-bottom:0;">
-            <input id="searchInput" placeholder="พิมพ์คำค้นหา..." />
+      <form id="submitForm">
+        <div class="grid">
+          <div class="field">
+            <label for="article_type">ประเภทบทความ *</label>
+            <select id="article_type" name="article_type" required>
+              <option value="">-- เลือกประเภท --</option>
+              <option value="นิพนธ์ต้นฉบับ (Original Article)">นิพนธ์ต้นฉบับ (Original Article)</option>
+              <option value="รายงานผู้ป่วย (Case Report)">รายงานผู้ป่วย (Case Report)</option>
+              <option value="บทความฟื้นฟูวิชาการ (Review Article)">บทความฟื้นฟูวิชาการ (Review Article)</option>
+              <option value="นวัตกรรม / พัฒนาคุณภาพ (CQI / Innovation)">นวัตกรรม / พัฒนาคุณภาพ (CQI / Innovation)</option>
+            </select>
           </div>
-          <div class="actions" style="margin-top:0;">
-            <button type="button" class="secondary" id="refreshBtn">รีเฟรชข้อมูล</button>
+          <div class="field">
+            <label for="issue_target">ฉบับที่ส่ง</label>
+            <input id="issue_target" name="issue_target" value="ปีที่ 1 ฉบับที่ 1 (ม.ค.–เม.ย. 2570)" />
           </div>
         </div>
-        <div id="trackAlert" class="alert"></div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>รหัสส่ง</th>
-                <th>วันที่ส่ง</th>
-                <th>ชื่อเรื่อง</th>
-                <th>ผู้นิพนธ์</th>
-                <th>สถานะ</th>
-                <th>ไฟล์ / โฟลเดอร์</th>
-              </tr>
-            </thead>
-            <tbody id="submissionsBody">
-              <tr><td colspan="6">กำลังโหลดข้อมูล...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
 
-    <!-- แท็บ 3: กองบรรณาธิการ -->
-    <section id="panel-editor" class="panel">
-      <div class="card">
-        <h2>อัปเดตสถานะบทความ (กองบรรณาธิการ)</h2>
-        <p class="hint">ระบุรหัสการส่งบทความ สถานะใหม่ และบันทึกสำหรับผู้นิพนธ์</p>
-        <form id="statusForm">
-          <div class="grid">
-            <div class="field">
-              <label for="edit_id">รหัสการส่ง (submission_id) *</label>
-              <input id="edit_id" required placeholder="SLD-2570-1234" />
-            </div>
-            <div class="field">
-              <label for="edit_status">สถานะ *</label>
-              <select id="edit_status" required>
-                <option value="รับเรื่องแล้ว">รับเรื่องแล้ว</option>
-                <option value="ตรวจความครบถ้วนเบื้องต้น">ตรวจความครบถ้วนเบื้องต้น</option>
-                <option value="อยู่ระหว่างประเมิน (Peer Review)">อยู่ระหว่างประเมิน (Peer Review)</option>
-                <option value="แก้ไขต้นฉบับ">แก้ไขต้นฉบับ</option>
-                <option value="ตอบรับตีพิมพ์">ตอบรับตีพิมพ์</option>
-                <option value="ไม่ตอบรับตีพิมพ์">ไม่ตอบรับตีพิมพ์</option>
-              </select>
-            </div>
+        <div class="field">
+          <label for="title_th">ชื่อเรื่อง (ภาษาไทย) *</label>
+          <input id="title_th" name="title_th" required placeholder="ระบุชื่อเรื่องภาษาไทย" />
+        </div>
+
+        <div class="field">
+          <label for="title_en">ชื่อเรื่อง (ภาษาอังกฤษ)</label>
+          <input id="title_en" name="title_en" placeholder="ระบุชื่อเรื่องภาษาอังกฤษ (ถ้ามี)" />
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="corresponding_author">ผู้นิพนธ์ประสานงาน *</label>
+            <input id="corresponding_author" name="corresponding_author" required autocomplete="name" placeholder="ชื่อ-นามสกุล พร้อมคำนำหน้า" />
+            <span class="field-note">ผู้ที่กองบรรณาธิการจะประสานงานหลัก</span>
           </div>
           <div class="field">
-            <label for="edit_note">หมายเหตุจากกองบรรณาธิการ</label>
-            <textarea id="edit_note" rows="3" placeholder="ระบุข้อเสนอแนะหรือกำหนดส่งฉบับแก้ไข"></textarea>
+            <label for="email">อีเมลสำหรับติดต่อกลับ *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" />
+            <span class="field-note">ใช้แจ้งรับเรื่อง ผลประเมิน และส่งต้นฉบับแก้ไข</span>
           </div>
-          <div class="actions">
-            <button type="submit" class="primary" id="statusBtn">บันทึกสถานะ</button>
+          <div class="field">
+            <label for="phone">เบอร์โทรศัพท์สำหรับติดต่อกลับ *</label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="08x-xxx-xxxx" />
+            <span class="field-note">ใช้ติดต่อกลับกรณีเร่งด่วนหรือข้อมูลไม่ครบ</span>
           </div>
-          <div id="statusAlert" class="alert"></div>
-        </form>
-      </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="affiliation">หน่วยงาน / สังกัด *</label>
+            <input id="affiliation" name="affiliation" required placeholder="เช่น กลุ่มงานพัฒนาทรัพยากรบุคคล โรงพยาบาลศรีสะเกษ" />
+          </div>
+          <div class="field">
+            <label for="ethics_ref">เลขที่รับรองจริยธรรมการวิจัย (COA / EC)</label>
+            <input id="ethics_ref" name="ethics_ref" placeholder="ระบุเลขที่ หรือ ยกเว้น / อยู่ระหว่างขอ" />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="manuscript_file">ไฟล์ต้นฉบับ (Manuscript) *</label>
+            <input id="manuscript_file" type="file" required accept=".pdf,.doc,.docx" />
+          </div>
+          <div class="field">
+            <label for="cover_file">หนังสือรับรอง / เอกสารแนบเพิ่มเติม</label>
+            <input id="cover_file" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="submitBtn">ส่งบทความ</button>
+          <button type="reset" class="secondary">ล้างข้อมูล</button>
+        </div>
+        <div id="submitAlert" class="alert"></div>
+      </form>
     </section>
   </main>
 
@@ -373,29 +263,10 @@
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby0jCJcjXGGR3uDst_ipFrP3FEq_69fxLvWWY6Y1T3e_ylIph2cljleiP96NvDNYDP9/exec';
 
-    let cachedItems = [];
-
     function showAlert(el, type, msg) {
       el.className = 'alert show ' + type;
       el.textContent = msg;
     }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    // สลับแท็บ
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
-        if (btn.dataset.tab === 'track') loadSubmissions();
-      });
-    });
 
     function fileToBase64Payload(file, field) {
       return new Promise((resolve, reject) => {
@@ -415,7 +286,6 @@
       });
     }
 
-    // ส่งบทความ (ใช้ text/plain เพื่อลดปัญหา preflight CORS กับ Apps Script)
     document.getElementById('submitForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const alertEl = document.getElementById('submitAlert');
@@ -461,101 +331,10 @@
         showAlert(
           alertEl,
           'ok',
-          `ส่งบทความสำเร็จ!\nรหัสการส่ง: ${data.submission_id}\nโฟลเดอร์ Drive: ${data.folder_url || '-'}`
+          `ส่งบทความเรียบร้อยแล้ว!\nรหัสอ้างอิง: ${data.submission_id}\nกองบรรณาธิการจะติดต่อกลับทางอีเมล (${payload.email}) หรือเบอร์โทร (${payload.phone})`
         );
         form.reset();
         form.issue_target.value = 'ปีที่ 1 ฉบับที่ 1 (ม.ค.–เม.ย. 2570)';
-      } catch (err) {
-        showAlert(alertEl, 'err', 'เกิดข้อผิดพลาด: ' + err.message);
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    // โหลดรายการบทความ
-    async function loadSubmissions() {
-      const tbody = document.getElementById('submissionsBody');
-      const alertEl = document.getElementById('trackAlert');
-      tbody.innerHTML = '<tr><td colspan="6">กำลังโหลดข้อมูล...</td></tr>';
-
-      try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=list`);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'โหลดข้อมูลไม่สำเร็จ');
-        cachedItems = data.items || [];
-        renderTable(cachedItems);
-      } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="6">ไม่สามารถโหลดข้อมูลได้</td></tr>';
-        showAlert(alertEl, 'err', 'เกิดข้อผิดพลาด: ' + err.message);
-      }
-    }
-
-    function renderTable(items) {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const filtered = items.filter(item => {
-        if (!q) return true;
-        return [
-          item.submission_id,
-          item.title_th,
-          item.title_en,
-          item.corresponding_author,
-          item.status
-        ].some(v => String(v || '').toLowerCase().includes(q));
-      });
-
-      const tbody = document.getElementById('submissionsBody');
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6">ไม่พบข้อมูลบทความ</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(item => {
-        const dateStr = item.submitted_at ? new Date(item.submitted_at).toLocaleDateString('th-TH') : '-';
-        const folderLink = item.folder_url
-          ? `<a href="${escapeHtml(item.folder_url)}" target="_blank" rel="noopener">เปิดโฟลเดอร์</a>`
-          : '-';
-        return `
-          <tr>
-            <td><strong>${escapeHtml(item.submission_id)}</strong></td>
-            <td>${escapeHtml(dateStr)}</td>
-            <td>
-              <div>${escapeHtml(item.title_th)}</div>
-              <small style="color:var(--muted)">${escapeHtml(item.article_type)}</small>
-            </td>
-            <td>${escapeHtml(item.corresponding_author)}</td>
-            <td><span class="pill">${escapeHtml(item.status)}</span></td>
-            <td>${folderLink}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    document.getElementById('searchInput').addEventListener('input', () => renderTable(cachedItems));
-    document.getElementById('refreshBtn').addEventListener('click', loadSubmissions);
-
-    // อัปเดตสถานะโดยกองบรรณาธิการ
-    document.getElementById('statusForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const alertEl = document.getElementById('statusAlert');
-      const btn = document.getElementById('statusBtn');
-      btn.disabled = true;
-      showAlert(alertEl, 'ok', 'กำลังบันทึกสถานะ...');
-
-      try {
-        const payload = {
-          action: 'updateStatus',
-          submission_id: document.getElementById('edit_id').value.trim(),
-          status: document.getElementById('edit_status').value,
-          editor_note: document.getElementById('edit_note').value.trim()
-        };
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'อัปเดตไม่สำเร็จ');
-        showAlert(alertEl, 'ok', `อัปเดตสถานะเรียบร้อยแล้ว (${data.submission_id})`);
       } catch (err) {
         showAlert(alertEl, 'err', 'เกิดข้อผิดพลาด: ' + err.message);
       } finally {
