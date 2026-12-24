@@ -202,4 +202,149 @@
         </div>
 
         <div class="field">
-          <label for
+          <label for="title_th">ชื่อเรื่อง (ภาษาไทย) *</label>
+          <input id="title_th" name="title_th" required placeholder="ระบุชื่อเรื่องภาษาไทย" />
+        </div>
+
+        <div class="field">
+          <label for="title_en">ชื่อเรื่อง (ภาษาอังกฤษ)</label>
+          <input id="title_en" name="title_en" placeholder="ระบุชื่อเรื่องภาษาอังกฤษ (ถ้ามี)" />
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="corresponding_author">ผู้นิพนธ์ประสานงาน *</label>
+            <input id="corresponding_author" name="corresponding_author" required autocomplete="name" placeholder="ชื่อ-นามสกุล พร้อมคำนำหน้า" />
+            <span class="field-note">ผู้ที่กองบรรณาธิการจะประสานงานหลัก</span>
+          </div>
+          <div class="field">
+            <label for="email">อีเมลสำหรับติดต่อกลับ *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" />
+            <span class="field-note">ใช้แจ้งรับเรื่อง ผลประเมิน และส่งต้นฉบับแก้ไข</span>
+          </div>
+          <div class="field">
+            <label for="phone">เบอร์โทรศัพท์สำหรับติดต่อกลับ *</label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="08x-xxx-xxxx" />
+            <span class="field-note">ใช้ติดต่อกลับกรณีเร่งด่วนหรือข้อมูลไม่ครบ</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="affiliation">หน่วยงาน / สังกัด *</label>
+            <input id="affiliation" name="affiliation" required placeholder="เช่น กลุ่มงานพัฒนาทรัพยากรบุคคล โรงพยาบาลศรีสะเกษ" />
+          </div>
+          <div class="field">
+            <label for="ethics_ref">เลขที่รับรองจริยธรรมการวิจัย (COA / EC)</label>
+            <input id="ethics_ref" name="ethics_ref" placeholder="ระบุเลขที่ หรือ ยกเว้น / อยู่ระหว่างขอ" />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="manuscript_file">ไฟล์ต้นฉบับ (Manuscript) *</label>
+            <input id="manuscript_file" type="file" required accept=".pdf,.doc,.docx" />
+          </div>
+          <div class="field">
+            <label for="cover_file">หนังสือรับรอง / เอกสารแนบเพิ่มเติม</label>
+            <input id="cover_file" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="submitBtn">ส่งบทความ</button>
+          <button type="reset" class="secondary">ล้างข้อมูล</button>
+        </div>
+        <div id="submitAlert" class="alert"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    วารสารศรีลำดวน (Sri Lamduan Journal) • กลุ่มงานพัฒนาทรัพยากรบุคคล โรงพยาบาลศรีสะเกษ
+  </footer>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwazlCGkdk1K52MP0OchSZeBG6IWWAtYwarQdR1RxQ4L0EMR74s8b38-K_tYUcGjMPljA/exec';
+
+    function showAlert(el, type, msg) {
+      el.className = 'alert show ' + type;
+      el.textContent = msg;
+    }
+
+    function fileToBase64Payload(file, field) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve({
+            field,
+            name: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            base64
+          });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('submitForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertEl = document.getElementById('submitAlert');
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      showAlert(alertEl, 'ok', 'กำลังอัปโหลดไฟล์และบันทึกข้อมูล...');
+
+      try {
+        const form = e.target;
+        const filesPayload = [];
+
+        const mainFile = document.getElementById('manuscript_file').files[0];
+        if (mainFile) filesPayload.push(await fileToBase64Payload(mainFile, 'manuscript'));
+
+        const extraFiles = Array.from(document.getElementById('cover_file').files || []);
+        for (const f of extraFiles) {
+          filesPayload.push(await fileToBase64Payload(f, 'attachment'));
+        }
+
+        const payload = {
+          action: 'create',
+          article_type: form.article_type.value,
+          issue_target: form.issue_target.value,
+          title_th: form.title_th.value.trim(),
+          title_en: form.title_en.value.trim(),
+          corresponding_author: form.corresponding_author.value.trim(),
+          email: form.email.value.trim(),
+          phone: form.phone.value.trim(),
+          affiliation: form.affiliation.value.trim(),
+          ethics_ref: form.ethics_ref.value.trim(),
+          status: 'รับเรื่องแล้ว',
+          files: filesPayload
+        };
+
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
+
+        showAlert(
+          alertEl,
+          'ok',
+          `ส่งบทความเรียบร้อยแล้ว!\nรหัสอ้างอิง: ${data.submission_id}\nกองบรรณาธิการจะติดต่อกลับทางอีเมล (${payload.email}) หรือเบอร์โทร (${payload.phone})`
+        );
+        form.reset();
+        form.issue_target.value = 'ฉบับที่ 1 ม.ค.–เม.ย.';
+      } catch (err) {
+        showAlert(alertEl, 'err', 'เกิดข้อผิดพลาด: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
