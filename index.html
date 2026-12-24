@@ -131,3 +131,75 @@
       padding: 12px 18px;
       border-radius: 10px;
       font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 18px;
+      font-size: 0.95rem;
+      display: none;
+      white-space: pre-line;
+    }
+    .alert.show { display: block; }
+    .alert.ok { background: #ecfdf3; color: var(--ok); border: 1px solid #abefc6; }
+    .alert.err { background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 0 20px 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="brand-title">
+          <h1>วารสารศรีลำดวน (Sri Lamduan Journal)</h1>
+          <p>ระบบรับส่งบทความวิชาการ • โรงพยาบาลศรีสะเกษ</p>
+        </div>
+        <div class="badge">กำหนดตีพิมพ์ปีละ 3 ฉบับ</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>แบบฟอร์มส่งบทความวิชาการ</h2>
+      <p class="hint">กรอกข้อมูลผู้นิพนธ์และแนบไฟล์ต้นฉบับให้ครบถ้วน ระบบจะบันทึกข้อมูลเข้าสู่ระบบของกองบรรณาธิการทันที</p>
+
+      <div class="notice">
+        <strong>การแจ้งผล:</strong> ระบบนี้รับส่งผลงานอย่างเดียว ไม่มีหน้าติดตามสถานะออนไลน์ กองบรรณาธิการจะติดต่อกลับและแจ้งผลการพิจารณาทาง<strong>อีเมล</strong> และใช้<strong>เบอร์โทรศัพท์</strong>ติดต่อกรณีเร่งด่วน
+      </div>
+
+      <form id="submitForm">
+        <div class="grid">
+          <div class="field">
+            <label for="article_type">ประเภทบทความ *</label>
+            <select id="article_type" name="article_type" required>
+              <option value="">-- เลือกประเภท --</option>
+              <option value="นิพนธ์ต้นฉบับ (Original Article)">นิพนธ์ต้นฉบับ (Original Article)</option>
+              <option value="รายงานผู้ป่วย (Case Report)">รายงานผู้ป่วย (Case Report)</option>
+              <option value="บทความฟื้นฟูวิชาการ (Review Article)">บทความฟื้นฟูวิชาการ (Review Article)</option>
+              <option value="นวัตกรรม / พัฒนาคุณภาพ (CQI / Innovation)">นวัตกรรม / พัฒนาคุณภาพ (CQI / Innovation)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="issue_target">ฉบับที่ส่ง *</label>
+            <select id="issue_target" name="issue_target" required>
+              <option value="ฉบับที่ 1 ม.ค.–เม.ย." selected>ฉบับที่ 1 ม.ค.–เม.ย.</option>
+              <option value="ฉบับที่ 2 พ.ค.–ส.ค.">ฉบับที่ 2 พ.ค.–ส.ค.</option>
+              <option value="ฉบับที่ 3 ก.ย.–ธ.ค.">ฉบับที่ 3 ก.ย.–ธ.ค.</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for
