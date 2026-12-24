@@ -165,7 +165,7 @@
           <h1>วารสารศรีลำดวน (Sri Lamduan Journal)</h1>
           <p>ระบบรับส่งบทความวิชาการ • โรงพยาบาลศรีสะเกษ</p>
         </div>
-        <div class="badge">เปิดรับบทความ: ปีที่ 1 ฉบับที่ 1 (ม.ค.–เม.ย. 2570)</div>
+        <div class="badge">กำหนดตีพิมพ์ปีละ 3 ฉบับ</div>
       </div>
     </div>
   </header>
@@ -192,8 +192,12 @@
             </select>
           </div>
           <div class="field">
-            <label for="issue_target">ฉบับที่ส่ง</label>
-            <input id="issue_target" name="issue_target" value="ปีที่ 1 ฉบับที่ 1 (ม.ค.–เม.ย. 2570)" />
+            <label for="issue_target">ฉบับที่ส่ง *</label>
+            <select id="issue_target" name="issue_target" required>
+              <option value="ฉบับที่ 1 ม.ค.–เม.ย." selected>ฉบับที่ 1 ม.ค.–เม.ย.</option>
+              <option value="ฉบับที่ 2 พ.ค.–ส.ค.">ฉบับที่ 2 พ.ค.–ส.ค.</option>
+              <option value="ฉบับที่ 3 ก.ย.–ธ.ค.">ฉบับที่ 3 ก.ย.–ธ.ค.</option>
+            </select>
           </div>
         </div>
 
@@ -334,7 +338,7 @@
           `ส่งบทความเรียบร้อยแล้ว!\nรหัสอ้างอิง: ${data.submission_id}\nกองบรรณาธิการจะติดต่อกลับทางอีเมล (${payload.email}) หรือเบอร์โทร (${payload.phone})`
         );
         form.reset();
-        form.issue_target.value = 'ปีที่ 1 ฉบับที่ 1 (ม.ค.–เม.ย. 2570)';
+        form.issue_target.value = 'ฉบับที่ 1 ม.ค.–เม.ย.';
       } catch (err) {
         showAlert(alertEl, 'err', 'เกิดข้อผิดพลาด: ' + err.message);
       } finally {
