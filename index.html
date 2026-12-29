@@ -1,350 +1,672 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ส่งบทความวารสารศรีลำดวน | Sri Lamduan Journal — โรงพยาบาลศรีสะเกษ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f4f7f5;
-      --surface: #ffffff;
-      --green-900: #0f3d2e;
-      --green-700: #1f6d53;
-      --green-800: #16533f;
-      --gold-500: #d4a63e;
-      --gold-100: #fbf4e2;
-      --text: #18221e;
-      --muted: #5a6b63;
-      --border: #d8e2dc;
-      --danger: #b42318;
-      --ok: #067647;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(15, 61, 46, 0.08);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วารสารศรีลำดวน โรงพยาบาลศรีสะเกษ | Sri Lamduan Journal, Sisaket Hospital</title>
 
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
-    header {
-      background: linear-gradient(135deg, var(--green-900), var(--green-700));
-      color: #fff;
-      border-bottom: 4px solid var(--gold-500);
-      padding: 28px 20px;
-    }
-    .wrap { max-width: 880px; margin: 0 auto; }
-    .brand {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand-title h1 { margin: 0; font-size: 1.75rem; font-weight: 700; }
-    .brand-title p { margin: 4px 0 0; color: #e6efe9; font-size: 0.95rem; }
-    .badge {
-      background: var(--gold-100);
-      color: var(--green-900);
-      border: 1px solid var(--gold-500);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    main { padding: 28px 20px 56px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 28px;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      color: var(--green-900);
-      font-size: 1.35rem;
-      border-left: 4px solid var(--gold-500);
-      padding-left: 12px;
-    }
-    .hint { color: var(--muted); font-size: 0.94rem; margin: 0 0 20px; }
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    .notice {
-      background: var(--gold-100);
-      border: 1px solid var(--gold-500);
-      color: var(--green-900);
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      margin-bottom: 20px;
-    }
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            900: '#04392b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            200: '#f8e5a0',
+                            300: '#f3d57a',
+                            400: '#e6c253',
+                            500: '#d4af37',
+                            600: '#b59224',
+                            700: '#8f7118',
+                        }
+                    },
+                    backgroundImage: {
+                        'thai-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.06'%3E%3Cpath d='M30 0l15 30-15 30L15 30 30 0zm0 10L20 30l10 20 10-20L30 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                    }
+                }
+            }
+        }
+    </script>
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    label { font-weight: 600; font-size: 0.92rem; color: var(--green-900); }
-    .field-note { font-size: 0.82rem; color: var(--muted); }
-    input, select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--text);
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--green-700);
-      box-shadow: 0 0 0 3px rgba(31, 109, 83, 0.14);
-    }
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #065f46; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #064e3b; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
-    button.primary {
-      background: var(--green-800);
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.primary:hover { background: var(--green-900); }
-    button.secondary {
-      background: var(--gold-100);
-      color: var(--green-900);
-      border: 1px solid var(--gold-500);
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .alert {
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-top: 18px;
-      font-size: 0.95rem;
-      display: none;
-      white-space: pre-line;
-    }
-    .alert.show { display: block; }
-    .alert.ok { background: #ecfdf3; color: var(--ok); border: 1px solid #abefc6; }
-    .alert.err { background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      padding: 0 20px 32px;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap">
-      <div class="brand">
-        <div class="brand-title">
-          <h1>วารสารศรีลำดวน (Sri Lamduan Journal)</h1>
-          <p>ระบบรับส่งบทความวิชาการ • โรงพยาบาลศรีสะเกษ</p>
-        </div>
-        <div class="badge">กำหนดตีพิมพ์ปีละ 3 ฉบับ</div>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="card">
-      <h2>แบบฟอร์มส่งบทความวิชาการ</h2>
-      <p class="hint">กรอกข้อมูลผู้นิพนธ์และแนบไฟล์ต้นฉบับให้ครบถ้วน ระบบจะบันทึกข้อมูลเข้าสู่ระบบของกองบรรณาธิการทันที</p>
-
-      <div class="notice">
-        <strong>การแจ้งผล:</strong> ระบบนี้รับส่งผลงานอย่างเดียว ไม่มีหน้าติดตามสถานะออนไลน์ กองบรรณาธิการจะติดต่อกลับและแจ้งผลการพิจารณาทาง<strong>อีเมล</strong> และใช้<strong>เบอร์โทรศัพท์</strong>ติดต่อกรณีเร่งด่วน
-      </div>
-
-      <form id="submitForm">
-        <div class="grid">
-          <div class="field">
-            <label for="article_type">ประเภทบทความ *</label>
-            <select id="article_type" name="article_type" required>
-              <option value="">-- เลือกประเภท --</option>
-              <option value="นิพนธ์ต้นฉบับ (Original Article)">นิพนธ์ต้นฉบับ (Original Article)</option>
-              <option value="รายงานผู้ป่วย (Case Report)">รายงานผู้ป่วย (Case Report)</option>
-              <option value="บทความฟื้นฟูวิชาการ (Review Article)">บทความฟื้นฟูวิชาการ (Review Article)</option>
-              <option value="นวัตกรรม / พัฒนาคุณภาพ (CQI / Innovation)">นวัตกรรม / พัฒนาคุณภาพ (CQI / Innovation)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="issue_target">ฉบับที่ส่ง *</label>
-            <select id="issue_target" name="issue_target" required>
-              <option value="ฉบับที่ 1 ม.ค.–เม.ย." selected>ฉบับที่ 1 ม.ค.–เม.ย.</option>
-              <option value="ฉบับที่ 2 พ.ค.–ส.ค.">ฉบับที่ 2 พ.ค.–ส.ค.</option>
-              <option value="ฉบับที่ 3 ก.ย.–ธ.ค.">ฉบับที่ 3 ก.ย.–ธ.ค.</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="title_th">ชื่อเรื่อง (ภาษาไทย) *</label>
-          <input id="title_th" name="title_th" required placeholder="ระบุชื่อเรื่องภาษาไทย" />
-        </div>
-
-        <div class="field">
-          <label for="title_en">ชื่อเรื่อง (ภาษาอังกฤษ)</label>
-          <input id="title_en" name="title_en" placeholder="ระบุชื่อเรื่องภาษาอังกฤษ (ถ้ามี)" />
-        </div>
-
-        <div class="grid">
-          <div class="field">
-            <label for="corresponding_author">ผู้นิพนธ์ประสานงาน *</label>
-            <input id="corresponding_author" name="corresponding_author" required autocomplete="name" placeholder="ชื่อ-นามสกุล พร้อมคำนำหน้า" />
-            <span class="field-note">ผู้ที่กองบรรณาธิการจะประสานงานหลัก</span>
-          </div>
-          <div class="field">
-            <label for="email">อีเมลสำหรับติดต่อกลับ *</label>
-            <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" />
-            <span class="field-note">ใช้แจ้งรับเรื่อง ผลประเมิน และส่งต้นฉบับแก้ไข</span>
-          </div>
-          <div class="field">
-            <label for="phone">เบอร์โทรศัพท์สำหรับติดต่อกลับ *</label>
-            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="08x-xxx-xxxx" />
-            <span class="field-note">ใช้ติดต่อกลับกรณีเร่งด่วนหรือข้อมูลไม่ครบ</span>
-          </div>
-        </div>
-
-        <div class="grid">
-          <div class="field">
-            <label for="affiliation">หน่วยงาน / สังกัด *</label>
-            <input id="affiliation" name="affiliation" required placeholder="เช่น กลุ่มงานพัฒนาทรัพยากรบุคคล โรงพยาบาลศรีสะเกษ" />
-          </div>
-          <div class="field">
-            <label for="ethics_ref">เลขที่รับรองจริยธรรมการวิจัย (COA / EC)</label>
-            <input id="ethics_ref" name="ethics_ref" placeholder="ระบุเลขที่ หรือ ยกเว้น / อยู่ระหว่างขอ" />
-          </div>
-        </div>
-
-        <div class="grid">
-          <div class="field">
-            <label for="manuscript_file">ไฟล์ต้นฉบับ (Manuscript) *</label>
-            <input id="manuscript_file" type="file" required accept=".pdf,.doc,.docx" />
-          </div>
-          <div class="field">
-            <label for="cover_file">หนังสือรับรอง / เอกสารแนบเพิ่มเติม</label>
-            <input id="cover_file" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
-          </div>
-        </div>
-
-        <div class="actions">
-          <button type="submit" class="primary" id="submitBtn">ส่งบทความ</button>
-          <button type="reset" class="secondary">ล้างข้อมูล</button>
-        </div>
-        <div id="submitAlert" class="alert"></div>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    วารสารศรีลำดวน (Sri Lamduan Journal) • กลุ่มงานพัฒนาทรัพยากรบุคคล โรงพยาบาลศรีสะเกษ
-  </footer>
-
-  <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwazlCGkdk1K52MP0OchSZeBG6IWWAtYwarQdR1RxQ4L0EMR74s8b38-K_tYUcGjMPljA/exec';
-
-    function showAlert(el, type, msg) {
-      el.className = 'alert show ' + type;
-      el.textContent = msg;
-    }
-
-    function fileToBase64Payload(file, field) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || '');
-          const base64 = result.includes(',') ? result.split(',')[1] : result;
-          resolve({
-            field,
-            name: file.name,
-            mimeType: file.type || 'application/octet-stream',
-            base64
-          });
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById('submitForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const alertEl = document.getElementById('submitAlert');
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      showAlert(alertEl, 'ok', 'กำลังอัปโหลดไฟล์และบันทึกข้อมูล...');
-
-      try {
-        const form = e.target;
-        const filesPayload = [];
-
-        const mainFile = document.getElementById('manuscript_file').files[0];
-        if (mainFile) filesPayload.push(await fileToBase64Payload(mainFile, 'manuscript'));
-
-        const extraFiles = Array.from(document.getElementById('cover_file').files || []);
-        for (const f of extraFiles) {
-          filesPayload.push(await fileToBase64Payload(f, 'attachment'));
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f59e0b 50%, #b59224 100%);
+            background-size: 200% auto;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background-position: right center;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
         }
 
-        const payload = {
-          action: 'create',
-          article_type: form.article_type.value,
-          issue_target: form.issue_target.value,
-          title_th: form.title_th.value.trim(),
-          title_en: form.title_en.value.trim(),
-          corresponding_author: form.corresponding_author.value.trim(),
-          email: form.email.value.trim(),
-          phone: form.phone.value.trim(),
-          affiliation: form.affiliation.value.trim(),
-          ethics_ref: form.ethics_ref.value.trim(),
-          status: 'รับเรื่องแล้ว',
-          files: filesPayload
+        .journal-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .journal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px -8px rgba(6, 78, 59, 0.14);
+            border-color: #d4af37;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .cover-frame {
+            background: linear-gradient(160deg, #064e3b 0%, #022c22 65%, #04392b 100%);
+            position: relative;
+        }
+        .cover-frame::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            pointer-events: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md border-b border-gold-500/35 shadow-lg">
+        <!-- Top Utility Strip -->
+        <div class="bg-emerald-900/90 border-b border-white/10 text-xs text-emerald-100/90 py-1.5 hidden sm:block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <span><i class="fa-solid fa-hospital text-gold-400 mr-1.5"></i>โรงพยาบาลศรีสะเกษ (Sisaket Hospital)</span>
+                    <span class="text-emerald-400/40">|</span>
+                    <span class="hidden md:inline"><i class="fa-solid fa-award text-gold-400 mr-1.5"></i>มาตรฐาน ThaiJO / Open Journal Systems (OJS)</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a href="mailto:srilamduanjournal@gmail.com" class="text-gold-300 font-medium hover:underline">srilamduanjournal@gmail.com</a>
+                    <span class="text-emerald-400/40">|</span>
+                    <span class="text-emerald-200">มุ่งสู่ฐานข้อมูล TCI กลุ่มที่ 1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand & Custom SVG Logo -->
+                <a href="#home" class="flex items-center space-x-3 group shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 border border-gold-500/70 flex items-center justify-center shadow-md group-hover:border-gold-300 transition">
+                        <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 6C37 14 43 22 32 32C21 22 27 14 32 6Z" fill="#d4af37" fill-opacity="0.95"/>
+                            <path d="M54 45C44 45 34 45 32 32C44 26 50 35 54 45Z" fill="#d4af37" fill-opacity="0.95"/>
+                            <path d="M10 45C14 35 20 26 32 32C30 45 20 45 10 45Z" fill="#d4af37" fill-opacity="0.95"/>
+                            <path d="M32 14C35 20 38 25 32 31C26 25 29 20 32 14Z" fill="#f8e5a0"/>
+                            <path d="M47 41C40 41 34 40 32 32C40 29 44 35 47 41Z" fill="#f8e5a0"/>
+                            <path d="M17 41C20 35 24 29 32 32C30 40 24 41 17 41Z" fill="#f8e5a0"/>
+                            <circle cx="32" cy="32" r="9.5" fill="#064e3b" stroke="#f59e0b" stroke-width="1.8"/>
+                            <path d="M30.4 27H33.6V30.4H37V33.6H33.6V37H30.4V33.6H27V30.4H30.4V27Z" fill="#fde68a"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-heading text-base sm:text-xl font-bold text-white tracking-wide">
+                            วารสารศรีลำดวน
+                        </div>
+                        <div class="text-[11px] sm:text-xs text-gold-300 font-medium">
+                            โรงพยาบาลศรีสะเกษ <span class="hidden sm:inline text-emerald-300/80 font-normal">| Sri Lamduan Journal</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center space-x-1 text-sm font-medium text-emerald-50">
+                    <a href="#home" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-300 transition">หน้าหลัก</a>
+                    <a href="#scope" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-300 transition">ขอบเขตวารสาร</a>
+                    <a href="#instructions" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-300 transition">คำแนะนำผู้นิพนธ์</a>
+                    <a href="#workflow" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-300 transition">ขั้นตอนการพิจารณา</a>
+                    <a href="#downloads" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-gold-300 transition">ดาวน์โหลดแบบฟอร์ม</a>
+                </nav>
+
+                <!-- ThaiJO Direct Entry Controls -->
+                <div class="hidden sm:flex items-center space-x-2.5 shrink-0">
+                    <a data-thaijo="login" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-sm font-medium text-emerald-50 border border-gold-500/40 hover:border-gold-300 hover:bg-white/10 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-gold-300 text-xs"></i>
+                        <span>เข้าสู่ระบบ ThaiJO</span>
+                    </a>
+                    <a data-thaijo="submit" target="_blank" rel="noopener noreferrer" class="btn-gold px-4 py-2 rounded-xl text-sm font-heading font-semibold text-emerald-950 shadow-md flex items-center gap-1.5">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>ส่งบทความ</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" aria-label="เปิดเมนู" class="xl:hidden p-2 rounded-lg text-emerald-100 hover:bg-white/10">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-emerald-950 border-t border-gold-500/20 px-4 pt-2 pb-5 space-y-1 shadow-2xl">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-emerald-50 hover:bg-emerald-900">หน้าหลัก</a>
+            <a href="#scope" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-emerald-50 hover:bg-emerald-900">ขอบเขตของวารสาร</a>
+            <a href="#instructions" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-emerald-50 hover:bg-emerald-900">คำแนะนำผู้นิพนธ์</a>
+            <a href="#workflow" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-emerald-50 hover:bg-emerald-900">ขั้นตอนการพิจารณา</a>
+            <a href="#downloads" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-emerald-50 hover:bg-emerald-900">ดาวน์โหลดแบบฟอร์ม</a>
+            <div class="pt-3 mt-2 border-t border-white/10 flex flex-col gap-2">
+                <a data-thaijo="login" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="w-full py-2.5 rounded-xl text-sm text-gold-200 border border-gold-500/40 bg-emerald-900/60 text-center">
+                    <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>เข้าสู่ระบบ / สมัครสมาชิก ThaiJO
+                </a>
+                <a data-thaijo="submit" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="w-full btn-gold py-2.5 rounded-xl text-sm font-heading font-semibold text-emerald-950 text-center flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-paper-plane"></i>ส่งบทความบน ThaiJO
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-thai-pattern"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-medium mb-5">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        <span>พอร์ทัลประชาสัมพันธ์และทางเข้าตรงสู่ระบบ ThaiJO • มุ่งสู่ TCI กลุ่มที่ 1</span>
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-3">
+                        วารสารศรีลำดวน <span class="text-gold-400">โรงพยาบาลศรีสะเกษ</span>
+                    </h1>
+                    <p class="font-heading text-lg sm:text-2xl text-emerald-100/90 font-light mb-5">
+                        Sri Lamduan Journal, Sisaket Hospital
+                    </p>
+                    <p class="text-emerald-100/85 text-sm sm:text-base max-w-2xl leading-relaxed mb-8">
+                        เวทีเผยแพร่ผลงานวิจัย บทความวิชาการ และรายงานผู้ป่วยด้านการแพทย์ การพยาบาล และสาธารณสุข ภายใต้กระบวนการพิจารณาแบบ <strong>Double-Blind Peer Review</strong> โดยผู้ทรงคุณวุฒิ 3 ท่าน การลงทะเบียนบัญชีและส่งต้นฉบับดำเนินการผ่านระบบ <strong>ThaiJO</strong> โดยตรง
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 mb-8">
+                        <a data-thaijo="submit" target="_blank" rel="noopener noreferrer" class="btn-gold px-6 py-3 rounded-xl font-heading font-semibold text-emerald-950 shadow-lg flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ส่งบทความบน ThaiJO</span>
+                        </a>
+                        <a data-thaijo="register" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl font-heading font-medium text-white bg-emerald-800/80 border border-gold-400/50 hover:bg-emerald-700/80 transition flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-user-plus text-gold-300"></i>
+                            <span>สมัครสมาชิก ThaiJO</span>
+                        </a>
+                        <a href="#downloads" class="px-6 py-3 rounded-xl font-heading font-medium text-gold-200 border border-white/25 hover:bg-white/10 transition flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-download"></i>
+                            <span>ดาวน์โหลดแบบฟอร์ม</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Metadata Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white/10 backdrop-blur-sm border border-gold-400/25 rounded-xl px-4 py-2.5">
+                            <div class="text-[11px] uppercase tracking-wider text-gold-300">Peer Review</div>
+                            <div class="font-heading font-semibold text-sm">3 ท่าน (Double-Blind)</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-gold-400/25 rounded-xl px-4 py-2.5">
+                            <div class="text-[11px] uppercase tracking-wider text-gold-300">ระยะเวลาดำเนินงาน</div>
+                            <div class="font-heading font-semibold text-sm">30–56 วันทำการ</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-gold-400/25 rounded-xl px-4 py-2.5">
+                            <div class="text-[11px] uppercase tracking-wider text-gold-300">การอ้างอิง</div>
+                            <div class="font-heading font-semibold text-sm">ระบบแวนคูเวอร์ (Vancouver)</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-gold-400/25 rounded-xl px-4 py-2.5">
+                            <div class="text-[11px] uppercase tracking-wider text-gold-300">ฐานข้อมูล</div>
+                            <div class="font-heading font-semibold text-sm text-gold-300">ThaiJO &amp; TCI 1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Journal Cover Visual -->
+                <div class="hidden lg:flex lg:col-span-4 justify-center">
+                    <div class="cover-frame w-64 rounded-xl shadow-2xl p-6 flex flex-col justify-between text-center border border-gold-500/40" style="min-height: 340px;">
+                        <div>
+                            <div class="text-[10px] tracking-widest text-gold-300 uppercase">Sisaket Hospital Journal</div>
+                            <div class="mt-3 font-heading text-xl font-bold text-gold-400 leading-tight">วารสารศรีลำดวน</div>
+                            <div class="text-xs text-emerald-100/90 mt-1">โรงพยาบาลศรีสะเกษ</div>
+                        </div>
+                        <div class="my-auto flex justify-center">
+                            <svg viewBox="0 0 64 64" class="w-20 h-20 opacity-95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M32 6C37 14 43 22 32 32C21 22 27 14 32 6Z" fill="#d4af37"/>
+                                <path d="M54 45C44 45 34 45 32 32C44 26 50 35 54 45Z" fill="#d4af37"/>
+                                <path d="M10 45C14 35 20 26 32 32C30 45 20 45 10 45Z" fill="#d4af37"/>
+                                <circle cx="32" cy="32" r="8.5" fill="#064e3b" stroke="#f59e0b" stroke-width="1.5"/>
+                                <path d="M30.5 27.5H33.5V30.5H36.5V33.5H33.5V36.5H30.5V33.5H27.5V30.5H30.5V27.5Z" fill="#fde68a"/>
+                            </svg>
+                        </div>
+                        <div class="border-t border-gold-500/40 pt-3">
+                            <div class="text-xs font-heading font-semibold text-gold-300">ThaiJO / Open Journal Systems</div>
+                            <div class="text-[11px] text-emerald-200 mt-0.5">การแพทย์ • การพยาบาล • สาธารณสุข</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="h-1.5 w-full bg-gradient-to-r from-emerald-900 via-gold-500 to-emerald-900"></div>
+    </section>
+
+    <!-- ==================== 3. SCOPE OF JOURNAL (11 FIELDS) ==================== -->
+    <section id="scope" class="py-14 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-heading font-semibold uppercase tracking-widest text-gold-600">Journal Scope</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-emerald-950 mt-1">ขอบเขตของวารสารศรีลำดวน</h2>
+                <div class="w-16 h-1 bg-gold-500 rounded-full mx-auto mt-3"></div>
+                <p class="text-sm sm:text-base text-slate-600 mt-4">
+                    เปิดรับบทความวิจัย บทความวิชาการ และรายงานผู้ป่วย ครอบคลุม <strong>11 สาขาหลัก</strong> รวมถึงสหสาขาวิชาชีพด้านระบบบริการสุขภาพ
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-doctor"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">1. การแพทย์</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-tooth"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">2. ทันตแพทยศาสตร์</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-pills"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">3. เภสัชกรรม</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-microscope"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">4. วิทยาศาสตร์การแพทย์</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-nurse"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">5. การพยาบาล</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-people-group"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">6. การสาธารณสุขชุมชน</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">7. การส่งเสริมสุขภาพ</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-virus"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">8. การป้องกันโรค</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-virus-slash"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">9. การควบคุมโรค</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-wheelchair"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">10. การฟื้นฟูสภาพ</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900 text-gold-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-leaf"></i></div>
+                    <span class="font-heading font-medium text-emerald-950 text-sm">11. อาชีวอนามัยและอนามัยสิ่งแวดล้อม</span>
+                </div>
+                <div class="journal-card p-4 rounded-2xl bg-gradient-to-br from-emerald-950 to-emerald-850 text-white border border-gold-500/40 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-sitemap"></i></div>
+                    <span class="font-heading font-medium text-gold-200 text-sm">การบริหารสาธารณสุข &amp; สหสาขาวิชาชีพด้านระบบบริการสุขภาพ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INSTRUCTIONS FOR AUTHORS (TABBED) ==================== -->
+    <section id="instructions" class="py-14 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-xs font-heading font-semibold uppercase tracking-widest text-gold-600">Instructions for Authors</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-emerald-950 mt-1">คำแนะนำสำหรับผู้นิพนธ์</h2>
+                <div class="w-16 h-1 bg-gold-500 rounded-full mx-auto mt-3"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Tabs -->
+                <div class="flex flex-col sm:flex-row border-b border-slate-200 bg-slate-50">
+                    <button id="inst-tab-format" onclick="switchInstTab('format')" class="flex-1 py-4 px-4 font-heading font-semibold text-sm border-b-2 border-gold-500 text-emerald-950 bg-white transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-word text-gold-600"></i>ประเภทบทความและรูปแบบ
+                    </button>
+                    <button id="inst-tab-vancouver" onclick="switchInstTab('vancouver')" class="flex-1 py-4 px-4 font-heading font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-emerald-900 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-quote-right"></i>การอ้างอิงระบบแวนคูเวอร์ (Vancouver)
+                    </button>
+                    <button id="inst-tab-ethics" onclick="switchInstTab('ethics')" class="flex-1 py-4 px-4 font-heading font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-emerald-900 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i>จริยธรรมการตีพิมพ์และการใช้ AI
+                    </button>
+                </div>
+
+                <!-- Tab 1: Format -->
+                <div id="inst-content-format" class="p-6 sm:p-8 animate-fade-in space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="text-xs font-semibold text-gold-700 uppercase">Original Article</div>
+                            <h3 class="font-heading font-bold text-emerald-950 text-lg mt-1">บทความวิจัย</h3>
+                            <p class="text-sm text-slate-600 mt-1">ความยาวรวมทั้งหมด <strong>ไม่เกิน 12 หน้า</strong> (รวมตาราง ภาพ และเอกสารอ้างอิง)</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="text-xs font-semibold text-gold-700 uppercase">Academic Article</div>
+                            <h3 class="font-heading font-bold text-emerald-950 text-lg mt-1">บทความวิชาการ</h3>
+                            <p class="text-sm text-slate-600 mt-1">ความยาวรวมทั้งหมด <strong>ไม่เกิน 12 หน้า</strong> เรียบเรียงองค์ความรู้หรือทบทวนวรรณกรรม</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="text-xs font-semibold text-gold-700 uppercase">Case Report</div>
+                            <h3 class="font-heading font-bold text-emerald-950 text-lg mt-1">รายงานผู้ป่วย</h3>
+                            <p class="text-sm text-slate-600 mt-1">ความยาวรวมทั้งหมด <strong>ไม่เกิน 8 หน้า</strong> นำเสนอกรณีศึกษาที่น่าสนใจทางคลินิก</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2.5 text-sm">
+                            <h4 class="font-heading font-semibold text-emerald-950 flex items-center gap-2"><i class="fa-solid fa-text-height text-gold-600"></i>การตั้งค่าหน้ากระดาษและตัวอักษร</h4>
+                            <ul class="space-y-2 text-slate-700 list-disc list-inside">
+                                <li>ใช้ฟอนต์ <strong>TH Sarabun PSK ขนาด 16 pt</strong> ตลอดทั้งบทความ</li>
+                                <li>ระยะห่างระหว่างบรรทัด <strong>1 เท่า (ภาษาไทย)</strong> และ <strong>1.15 เท่า (ภาษาอังกฤษ)</strong></li>
+                                <li>ขนาดกระดาษ <strong>A4</strong> ตั้งระยะขอบกระดาษ <strong>1 นิ้ว ทั้ง 4 ด้าน</strong></li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2.5 text-sm">
+                            <h4 class="font-heading font-semibold text-emerald-950 flex items-center gap-2"><i class="fa-solid fa-align-left text-gold-600"></i>บทคัดย่อและคำสำคัญ</h4>
+                            <ul class="space-y-2 text-slate-700 list-disc list-inside">
+                                <li>บทคัดย่อภาษาไทยและภาษาอังกฤษ ความยาว <strong>ไม่เกิน 350 คำ</strong></li>
+                                <li>ระบุคำสำคัญ (Keywords) จำนวน <strong>3–5 คำ</strong></li>
+                                <li>คำสำคัญภาษาอังกฤษแนะนำให้ใช้ตาม <strong>MeSH terms</strong> (Medical Subject Headings)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Vancouver -->
+                <div id="inst-content-vancouver" class="hidden p-6 sm:p-8 animate-fade-in space-y-5 text-sm">
+                    <div class="p-4 rounded-xl bg-amber-50 border border-gold-400/60 text-emerald-950">
+                        <h4 class="font-heading font-semibold mb-1"><i class="fa-solid fa-circle-exclamation text-gold-600 mr-1.5"></i>หลักเกณฑ์สำคัญระบบแวนคูเวอร์ (Vancouver Style)</h4>
+                        <ul class="list-disc list-inside space-y-1 text-slate-700">
+                            <li>เอกสารอ้างอิงภาษาไทย <strong>ต้องแปลงเป็นภาษาอังกฤษทั้งหมด</strong> และระบุ <code class="bg-white px-1.5 py-0.5 rounded border text-emerald-900 font-semibold">(in Thai)</code> ต่อท้ายทุกรายการ</li>
+                            <li>ผู้แต่ง <strong>≤ 6 คน</strong> ให้ระบุชื่อผู้แต่งครบทุกคน • ผู้แต่ง <strong>&gt; 6 คน</strong> ให้ใส่ชื่อ 6 คนแรก แล้วตามด้วย <strong>et al.</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-heading font-semibold text-emerald-950 mb-1">1. บทความวารสาร (Journal Article)</div>
+                            <p class="font-mono text-xs bg-white p-3 rounded-lg border border-slate-200 text-slate-700 leading-relaxed">
+                                Srisawat T, Jai-dee W, Rattanakul P. Clinical outcomes of early rehabilitation in stroke patients at Sisaket Hospital. Sri Lamduan J. 2025;12(1):15-26. (in Thai)
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-heading font-semibold text-emerald-950 mb-1">2. หนังสือหรือตำรา (Book)</div>
+                            <p class="font-mono text-xs bg-white p-3 rounded-lg border border-slate-200 text-slate-700 leading-relaxed">
+                                Ministry of Public Health, Thailand. Clinical practice guideline for diabetes management. 2nd ed. Nonthaburi: Department of Medical Services; 2024. (in Thai)
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-heading font-semibold text-emerald-950 mb-1">3. เว็บไซต์หรือสื่ออิเล็กทรอนิกส์ (Website)</div>
+                            <p class="font-mono text-xs bg-white p-3 rounded-lg border border-slate-200 text-slate-700 leading-relaxed">
+                                World Health Organization. Global strategy on digital health 2020-2025 [Internet]. Geneva: WHO; 2021 [cited 2026 Jan 15]. Available from: https://www.who.int/
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Ethics & AI -->
+                <div id="inst-content-ethics" class="hidden p-6 sm:p-8 animate-fade-in space-y-5 text-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/50 space-y-2.5">
+                            <h4 class="font-heading font-semibold text-emerald-950 flex items-center gap-2">
+                                <i class="fa-solid fa-scale-balanced text-gold-600"></i>จริยธรรมการวิจัยและตีพิมพ์
+                            </h4>
+                            <ul class="space-y-2 text-slate-700 list-disc list-inside">
+                                <li>บทความวิจัยในมนุษย์ต้องแนบ <strong>ใบรับรองจริยธรรมการวิจัย (IRB/EC)</strong> พร้อมเลขที่โครงการ</li>
+                                <li>บทความต้องไม่เคยตีพิมพ์หรืออยู่ระหว่างพิจารณาจากวารสารอื่น (No Duplicate Submission)</li>
+                                <li>ต้องเปิดเผยผลประโยชน์ทับซ้อน (Conflict of Interest) อย่างโปร่งใส</li>
+                                <li>ผ่านการตรวจสอบการคัดลอกผลงานทางวิชาการ (Plagiarism Check)</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-amber-200 bg-amber-50/50 space-y-2.5">
+                            <h4 class="font-heading font-semibold text-emerald-950 flex items-center gap-2">
+                                <i class="fa-solid fa-robot text-gold-600"></i>นโยบายการใช้ปัญญาประดิษฐ์ (AI)
+                            </h4>
+                            <ul class="space-y-2 text-slate-700 list-disc list-inside">
+                                <li>ไม่อนุญาตให้ระบุเครื่องมือ AI (เช่น ChatGPT) เป็นผู้นิพนธ์หรือผู้นิพนธ์ร่วม</li>
+                                <li>อนุญาตให้ใช้ AI ช่วยตรวจทานภาษา/ไวยากรณ์ หรือจัดรูปแบบเท่านั้น โดยต้อง <strong>เปิดเผยในส่วนกิตติกรรมประกาศหรือวิธีดำเนินการวิจัย</strong></li>
+                                <li>ผู้นิพนธ์ต้องรับผิดชอบต่อความถูกต้องของข้อมูล ผลลัพธ์ และการอ้างอิงทั้งหมด</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. REVIEW WORKFLOW ==================== -->
+    <section id="workflow" class="py-14 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-heading font-semibold uppercase tracking-widest text-gold-600">Peer Review Process</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-emerald-950 mt-1">ขั้นตอนการพิจารณาบทความ</h2>
+                <div class="w-16 h-1 bg-gold-500 rounded-full mx-auto mt-3"></div>
+                <p class="text-sm sm:text-base text-slate-600 mt-4">
+                    กระบวนการกลั่นกรองคุณภาพแบบ <strong>Double-Blind Peer Review</strong> โดยผู้ทรงคุณวุฒิ 3 ท่าน (ระยะเวลาดำเนินงานโดยประมาณ 30–56 วันทำการ)
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="journal-card p-5 rounded-2xl bg-slate-50 border border-slate-200 relative">
+                    <div class="w-9 h-9 rounded-full bg-emerald-900 text-gold-300 font-heading font-bold flex items-center justify-center mb-3">1</div>
+                    <h3 class="font-heading font-semibold text-emerald-950 text-base mb-1.5">ส่งต้นฉบับบน ThaiJO</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">ผู้นิพนธ์เข้าสู่ระบบ ThaiJO ส่งไฟล์บทความ พร้อมเอกสารรับรองจริยธรรม (ถ้ามี)</p>
+                </div>
+                <div class="journal-card p-5 rounded-2xl bg-slate-50 border border-slate-200 relative">
+                    <div class="w-9 h-9 rounded-full bg-emerald-900 text-gold-300 font-heading font-bold flex items-center justify-center mb-3">2</div>
+                    <h3 class="font-heading font-semibold text-emerald-950 text-base mb-1.5">คัดกรองเบื้องต้น</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">กองบรรณาธิการตรวจสอบรูปแบบ ความสอดคล้องกับขอบเขตวารสาร และความซ้ำซ้อน (3–5 วันทำการ)</p>
+                </div>
+                <div class="journal-card p-5 rounded-2xl bg-slate-50 border border-slate-200 relative">
+                    <div class="w-9 h-9 rounded-full bg-emerald-900 text-gold-300 font-heading font-bold flex items-center justify-center mb-3">3</div>
+                    <h3 class="font-heading font-semibold text-emerald-950 text-base mb-1.5">ผู้ทรงคุณวุฒิประเมิน</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">ส่งประเมินแบบ Double-Blind โดยผู้ทรงคุณวุฒิ 3 ท่าน (14–28 วันทำการ)</p>
+                </div>
+                <div class="journal-card p-5 rounded-2xl bg-slate-50 border border-slate-200 relative">
+                    <div class="w-9 h-9 rounded-full bg-emerald-900 text-gold-300 font-heading font-bold flex items-center justify-center mb-3">4</div>
+                    <h3 class="font-heading font-semibold text-emerald-950 text-base mb-1.5">แก้ไขตามข้อเสนอแนะ</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">ผู้นิพนธ์ปรับแก้ต้นฉบับและส่งตารางชี้แจงการแก้ไขกลับมายังกองบรรณาธิการ (7–14 วันทำการ)</p>
+                </div>
+                <div class="journal-card p-5 rounded-2xl bg-gradient-to-br from-emerald-950 to-emerald-850 text-white border border-gold-500/40 relative">
+                    <div class="w-9 h-9 rounded-full bg-gold-500 text-emerald-950 font-heading font-bold flex items-center justify-center mb-3">5</div>
+                    <h3 class="font-heading font-semibold text-gold-300 text-base mb-1.5">ตอบรับและตีพิมพ์</h3>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed">ออกหนังสือตอบรับการตีพิมพ์ จัดรูปเล่ม พิสูจน์อักษร และเผยแพร่บนระบบ ThaiJO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. DOWNLOADS / FORMS ==================== -->
+    <section id="downloads" class="py-14 bg-slate-50 flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-heading font-semibold uppercase tracking-widest text-gold-600">Templates &amp; Forms</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-emerald-950 mt-1">ดาวน์โหลดแบบฟอร์มและเอกสาร</h2>
+                <div class="w-16 h-1 bg-gold-500 rounded-full mx-auto mt-3"></div>
+                <p class="text-sm sm:text-base text-slate-600 mt-4">
+                    กรุณาเตรียมเอกสารให้ครบถ้วนตามแบบฟอร์มของวารสารก่อนอัปโหลดต้นฉบับบนระบบ ThaiJO
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="journal-card p-5 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-file-word"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-emerald-950 text-sm sm:text-base">รูปแบบต้นฉบับบทความ (Manuscript Template)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">ไฟล์ Word (.docx) สำหรับบทความวิจัย บทความวิชาการ และรายงานผู้ป่วย</p>
+                        </div>
+                    </div>
+                    <a data-thaijo="journal" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-900 text-gold-300 text-xs font-heading font-medium hover:bg-emerald-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>ดาวน์โหลด
+                    </a>
+                </div>
+
+                <div class="journal-card p-5 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-red-50 text-red-700 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-emerald-950 text-sm sm:text-base">แบบฟอร์มนำส่งบทความและคำรับรอง</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">แบบฟอร์มแสดงความจำนงขอส่งตีพิมพ์ และคำรับรองไม่เคยตีพิมพ์ที่อื่น</p>
+                        </div>
+                    </div>
+                    <a data-thaijo="journal" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-900 text-gold-300 text-xs font-heading font-medium hover:bg-emerald-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>ดาวน์โหลด
+                    </a>
+                </div>
+
+                <div class="journal-card p-5 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-emerald-950 text-sm sm:text-base">ตารางชี้แจงการแก้ไขบทความ (Revision Table)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">แบบฟอร์มตอบข้อเสนอแนะผู้ทรงคุณวุฒิสำหรับรอบปรับแก้ต้นฉบับ</p>
+                        </div>
+                    </div>
+                    <a data-thaijo="journal" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-900 text-gold-300 text-xs font-heading font-medium hover:bg-emerald-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>ดาวน์โหลด
+                    </a>
+                </div>
+
+                <div class="journal-card p-5 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-emerald-950 text-sm sm:text-base">คู่มือการเขียนอ้างอิงระบบแวนคูเวอร์ (Vancouver)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">ตัวอย่างการเขียนอ้างอิงภาษาไทย-อังกฤษและเอกสารอิเล็กทรอนิกส์</p>
+                        </div>
+                    </div>
+                    <a data-thaijo="journal" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-900 text-gold-300 text-xs font-heading font-medium hover:bg-emerald-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>ดาวน์โหลด
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-emerald-950 text-emerald-100/90 border-t border-gold-500/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="font-heading text-lg font-bold text-white mb-2">วารสารศรีลำดวน โรงพยาบาลศรีสะเกษ</div>
+                    <p class="text-xs text-emerald-200/80 leading-relaxed">
+                        Sri Lamduan Journal, Sisaket Hospital<br>
+                        เวทีเผยแพร่ผลงานวิจัย บทความวิชาการ และรายงานผู้ป่วยด้านการแพทย์ การพยาบาล และสาธารณสุข
+                    </p>
+                </div>
+                <div>
+                    <div class="font-heading text-sm font-semibold text-gold-300 mb-3">เมนูลัด</div>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#home" class="hover:text-gold-300 transition">หน้าหลัก</a></li>
+                        <li><a href="#scope" class="hover:text-gold-300 transition">ขอบเขตของวารสาร</a></li>
+                        <li><a href="#instructions" class="hover:text-gold-300 transition">คำแนะนำสำหรับผู้นิพนธ์</a></li>
+                        <li><a href="#workflow" class="hover:text-gold-300 transition">ขั้นตอนการพิจารณาบทความ</a></li>
+                        <li><a href="#downloads" class="hover:text-gold-300 transition">ดาวน์โหลดแบบฟอร์ม</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-heading text-sm font-semibold text-gold-300 mb-3">ติดต่อกองบรรณาธิการ</div>
+                    <ul class="space-y-2 text-xs">
+                        <li><i class="fa-solid fa-location-dot text-gold-400 mr-2"></i>โรงพยาบาลศรีสะเกษ อ.เมืองศรีสะเกษ จ.ศรีสะเกษ 33000</li>
+                        <li><i class="fa-solid fa-envelope text-gold-400 mr-2"></i><a href="mailto:srilamduanjournal@gmail.com" class="hover:text-gold-300">srilamduanjournal@gmail.com</a></li>
+                        <li><i class="fa-solid fa-globe text-gold-400 mr-2"></i><a data-thaijo="journal" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 underline">หน้าวารสารบนระบบ ThaiJO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-emerald-300/70">
+                © 2026 วารสารศรีลำดวน โรงพยาบาลศรีสะเกษ (Sri Lamduan Journal, Sisaket Hospital). สงวนลิขสิทธิ์.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 8. THAIJO CONFIG & UI SCRIPT ==================== -->
+    <script>
+        // เปลี่ยน journalUrl เป็น URL หน้าวารสารจริงของโรงพยาบาลศรีสะเกษบน ThaiJO
+        const THAIJO_CONFIG = {
+            journalUrl: 'https://he01.tci-thaijo.org/index.php/YOUR_JOURNAL_PATH',
+            get loginUrl() { return `${this.journalUrl}/user/login`; },
+            get registerUrl() { return `${this.journalUrl}/user/register`; },
+            get submissionUrl() { return `${this.journalUrl}/about/submissions`; }
         };
 
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
+        function applyThaiJoLinks() {
+            const map = {
+                journal: THAIJO_CONFIG.journalUrl,
+                login: THAIJO_CONFIG.loginUrl,
+                register: THAIJO_CONFIG.registerUrl,
+                submit: THAIJO_CONFIG.submissionUrl
+            };
+            Object.entries(map).forEach(([key, url]) => {
+                document.querySelectorAll(`[data-thaijo="${key}"]`).forEach(el => {
+                    el.href = url;
+                });
+            });
+        }
 
-        showAlert(
-          alertEl,
-          'ok',
-          `ส่งบทความเรียบร้อยแล้ว!\nรหัสอ้างอิง: ${data.submission_id}\nกองบรรณาธิการจะติดต่อกลับทางอีเมล (${payload.email}) หรือเบอร์โทร (${payload.phone})`
-        );
-        form.reset();
-        form.issue_target.value = 'ฉบับที่ 1 ม.ค.–เม.ย.';
-      } catch (err) {
-        showAlert(alertEl, 'err', 'เกิดข้อผิดพลาด: ' + err.message);
-      } finally {
-        btn.disabled = false;
-      }
-    });
-  </script>
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function switchInstTab(tabName) {
+            const tabs = ['format', 'vancouver', 'ethics'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`inst-tab-${t}`);
+                const content = document.getElementById(`inst-content-${t}`);
+                if (t === tabName) {
+                    btn.classList.add('border-gold-500', 'text-emerald-950', 'bg-white');
+                    btn.classList.remove('border-transparent', 'text-slate-500');
+                    content.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('border-gold-500', 'text-emerald-950', 'bg-white');
+                    btn.classList.add('border-transparent', 'text-slate-500');
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', applyThaiJoLinks);
+    </script>
 </body>
 </html>
